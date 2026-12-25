@@ -1,6 +1,6 @@
 {
   "name": "support-bot",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Discord TypeScript support bot for Tebex",
   "main": "./dist/index.js",
   "scripts": {
