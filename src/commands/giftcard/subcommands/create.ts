@@ -32,7 +32,7 @@ const data = new SlashCommandSubcommandBuilder()
       .setDescription(
         config.Commands.giftcard.subcommand.create.non_required_user,
       )
-      .setRequired(false),
+      .setRequired(true),
   );
 
 const execute = async (
@@ -52,12 +52,13 @@ const execute = async (
         ephemeral: false,
       });
     try {
+      const recipient = interaction.options.getUser('user', true);
       const request = await TebexAPI.createGiftcard(
         serverInfo.token,
         interaction.options.getInteger('amount', true),
         interaction.user.id,
         interaction.user.tag,
-        interaction.options.getUser('user', false)?.id,
+        recipient.id,
       );
       if ('error_code' in request) {
         return respond(interaction, {
@@ -73,7 +74,7 @@ const execute = async (
               'Usa `/giftcard list` para ver el código.',
               request.data.balance.starting,
               request.data.id.toString(),
-              interaction.options.getUser('user', false)?.id,
+              recipient.id,
               request.data.balance.currency,
             ),
           ],
